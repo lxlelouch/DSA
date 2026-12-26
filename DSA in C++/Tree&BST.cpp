@@ -8,7 +8,7 @@ struct Node {
     struct Node* left;
 
 
-    Node(int data1){
+    Node(int data1) {
         data = data1;
         right = left = nullptr;
     }
@@ -496,24 +496,32 @@ int floorinBST (Node *root, int key) {
 }
 
 
-bool GetPathHelper (Node* root, vector<int> &arr, int key) {
-    if(!root) return false;
+class PATH_TO_LEAF{
+    private:
+        bool getPath(Node *root, vector<int> &path, int key) {
+            if(!root) return false;
 
-    arr.push_back(root->data);
+            path.push_back(root->data);
 
-   if(GetPathHelper(root->left,arr,key) || GetPathHelper(root->right,arr,key)) return true;
+            if(root->data == key) return true;
 
-   arr.pop_back();
-   return false;
-}
+            if(getPath(root->left,path,key) || getPath(root->right,path,key)) return true;
+            
+            path.pop_back();
+            return false;
 
-vector<int> GetPath (Node *root, int key) {
-    vector<int> arr;
-    if(!root) return arr;
+        }
 
-    GetPathHelper(root,arr,key);
-    return arr;
-}
+
+	public:
+		vector<int> pathtoLeaf (Node* root, int key) {
+            vector<int> path;
+            if(!root) return path;
+
+            getPath(root, path, key);
+            return path;
+		}
+};
 
 
 class Solution {
@@ -614,4 +622,4 @@ int main() {
         cout << "BST Search: Not found\n";
     
     return 0;
-}
+}       

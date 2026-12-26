@@ -12,6 +12,10 @@ Let me ask recursion."
 Think of tabulation as
 "I already computed this answer earlier.
 Let me read it from the table."
+
+
+- = when calculating and storing a DP state.
+- += when intentionally accumulating contributions into an existing value.
 */
 
 class CLIMBINGSTAIRS

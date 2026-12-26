@@ -48,11 +48,11 @@ void BubbleSort( vector<int> &arr) {     //Largest ko last me daal dete hai
     cout << runs;
 }
 void InsertionSort(vector<int> &arr, int n) {   //Smallest le kar usko first par daal dete hai
-int n = arr.size();
+
 for (int i = 1; i < n; i++)
 {
-    int j = i;
-    while (j > 0 && arr[j-1] > arr[j])
+    int j = i+1;
+    while (j >= 0 && arr[j-1] > arr[j])
     {
         int temp = arr[j-1];
         arr[j-1] = arr[j];
