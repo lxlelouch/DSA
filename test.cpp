@@ -5,47 +5,37 @@ using namespace std;
 
 class Solution {
 public:
-    int minLights(vector<int>& lights) {
-        int n = lights.size();
-        vector<int> diff (n,0);
+    vector<int> arrayRankTransform(vector<int>& arr) {
+        int n = arr.size();
+        priority_queue< pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>> > pq;
 
         for (int i = 0; i < n; i++)
         {
-            int v = lights[i];
-            if(v == 0) continue;
-            int start = max(0, i - v);
-            int end = min(n - 1, i + v);
-            
-            diff[start]++;
-            if(end != n-1) diff[end+1]--;
-        }
-
-        int presum = 0;
-
-        for (int i = 0; i < n; i++)
-        {
-            presum += diff[i];
-            diff[i] = presum <= 0 ? 0 : 1;
-        }
-
-        int ans = 0;
-        int i =0;
-        while (i < n)
-        {
-            if(!diff[i]) {
-                ans++;
-                i+=3;
-            }
-            else i++;
+            pq.push({arr[i],i});
         }
         
-        return ans;
+        int rank = 0;
+        int prev = INT_MIN;
+        while (!pq.empty())
+        {
+            auto it = pq.top();
+            pq.pop();
+
+            if(it.first != prev) {
+                arr[it.second] = ++rank;
+            }
+            else {
+                arr[it.second] = rank;
+            }
+
+            prev = it.first;
+        }
+        return arr;
     }
 };
 
-int main() {
-
-    
+int main()
+{
 
     return 0;
 }
