@@ -347,8 +347,6 @@ public:
     }
 };
 
-
-
 Node *inorderSuccessor(Node *root, Node *target)
 {
     Node *succ = nullptr;
@@ -411,6 +409,28 @@ Node *insertIntoBST(Node *root, int val)
     else
         root->right = insertIntoBST(root->right, val);
 
+    return root;
+}
+
+Node *deleteNode(Node *root, int key)
+{
+    if (root == NULL)
+        return NULL;
+
+    if (root->data > key) root->left = deleteNode(root->left, key);
+    else if (root->data < key) root->right = deleteNode(root->right, key);
+    else
+    {
+        if (root->left == NULL) return root->right;
+        else if (root->right == NULL) return root->left;
+        else
+        {
+            Node *temp = root->right;
+            while (temp->left != NULL) temp = temp->left;
+            root->data = temp->data;
+            root->right = deleteNode(root->right, temp->data);
+        }
+    }
     return root;
 }
 

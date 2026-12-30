@@ -5,37 +5,36 @@ using namespace std;
 
 class Solution {
 public:
-    vector<int> arrayRankTransform(vector<int>& arr) {
-        int n = arr.size();
-        priority_queue< pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>> > pq;
-
-        for (int i = 0; i < n; i++)
-        {
-            pq.push({arr[i],i});
-        }
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+        int n = nums.size();
         
-        int rank = 0;
-        int prev = INT_MIN;
-        while (!pq.empty())
-        {
-            auto it = pq.top();
-            pq.pop();
+        unordered_map<int,int> mp;
+        for (auto& it : nums) mp[it]++;
 
-            if(it.first != prev) {
-                arr[it.second] = ++rank;
-            }
-            else {
-                arr[it.second] = rank;
-            }
 
-            prev = it.first;
+        vector<int> v[n+1];
+        // vector is for freq i ->> val1, val2;
+
+        for (auto& it : mp) {
+            v[it.second].push_back(it.first);
         }
-        return arr;
+
+        vector<int> ans;
+
+        for (int i = n; i > 0; i--)
+        {
+            for (auto& it : v[i]) {
+                ans.push_back(it);
+                if(ans.size() == k) return ans;
+            }
+        }
+        return ans;
     }
 };
 
-int main()
-{
+int main() {
+
+    
 
     return 0;
 }
